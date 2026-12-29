@@ -5,7 +5,18 @@
 **Project Link:** [View Project](http://learn.nextwork.org/projects/aws-networks-private)
 
 **Author:** Julius Jaramillo  
-**Email:** jhulz.727@gmail.com
+**Email:** juliusjaramillo08@gmail.com
+
+---
+# Executive Summary
+
+Systems that hold sensitive data, such as databases and internal applications, rarely need to be reachable from the internet. This training project created a separate private area within an Amazon Web Services (AWS) network to keep internal systems away from public-facing ones.
+
+I created the private subnet and gave it its own routing table with no path to the internet, so its systems could communicate only within the network. I also gave it a separate network access control list (ACL), so its traffic rules could be managed independently from the public area.
+
+The isolation in this lab came from the routing, because the ACL was set to allow all traffic while I learned how its rules work. For a live system, I would restrict the ACL to the specific traffic each system needs.
+
+Tools: AWS VPC, private and public subnets, route tables, network ACLs, internet gateway
 
 ---
 
@@ -79,5 +90,11 @@ This setup helps me clearly see how NACL rule ordering works during the lab whil
 ![Image](http://learn.nextwork.org/amused_brown_quiet_lemon/uploads/aws-networks-private_1ed2cb07)
 
 ---
+# Conclusion
 
+This project showed me that a subnet isn't private because of its name. It's private because its route table has no path to an internet gateway. Giving it a dedicated route table also means that a later change to the public routes won't expose internal systems by accident.
+
+I also learned that having a security control isn't the same as using it well. Network ACL rules are checked in number order and stop at the first match, so an early rule that allows everything makes the final deny rule ineffective. When reviewing a network, I would read the rules themselves, not just confirm that an ACL exists.
+
+My next step would be to replace the allow-all rules with specific ones, then test both permitted and blocked connections. I would also use VPC Flow Logs to confirm that the results match the design.
 ---
